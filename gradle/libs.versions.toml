@@ -3,21 +3,28 @@ grpc = "1.76.0"
 protobuf = "3.25.8"
 protobuf-plugin = "0.9.5"
 annotations-api = "6.0.53"
+lettuce = "6.8.1.RELEASE"
 junit = "5.13.4"
 assertj = "3.27.3"
+testcontainers = "2.0.3"
+slf4j = "2.0.17"
 
 [libraries]
 grpc-protobuf = { module = "io.grpc:grpc-protobuf", version.ref = "grpc" }
 grpc-stub = { module = "io.grpc:grpc-stub", version.ref = "grpc" }
 grpc-inprocess = { module = "io.grpc:grpc-inprocess", version.ref = "grpc" }
+grpc-netty = { module = "io.grpc:grpc-netty-shaded", version.ref = "grpc" }
 grpc-codegen = { module = "io.grpc:protoc-gen-grpc-java", version.ref = "grpc" }
 protobuf-java = { module = "com.google.protobuf:protobuf-java", version.ref = "protobuf" }
 protobuf-protoc = { module = "com.google.protobuf:protoc", version.ref = "protobuf" }
 annotations-api = { module = "org.apache.tomcat:annotations-api", version.ref = "annotations-api" }
+lettuce-core = { module = "io.lettuce:lettuce-core", version.ref = "lettuce" }
 junit-bom = { module = "org.junit:junit-bom", version.ref = "junit" }
 junit-jupiter = { module = "org.junit.jupiter:junit-jupiter" }
 junit-launcher = { module = "org.junit.platform:junit-platform-launcher" }
 assertj-core = { module = "org.assertj:assertj-core", version.ref = "assertj" }
+testcontainers-core = { module = "org.testcontainers:testcontainers", version.ref = "testcontainers" }
+slf4j-simple = { module = "org.slf4j:slf4j-simple", version.ref = "slf4j" }
 
 [plugins]
 protobuf = { id = "com.google.protobuf", version.ref = "protobuf-plugin" }

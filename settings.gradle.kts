@@ -6,4 +6,4 @@ dependencyResolutionManagement {
     }
 }
 
-include("contracts")
+include("contracts", "velocity-service")
