@@ -1,0 +1,34 @@
+syntax = "proto3";
+
+package sentinelguard.rules.v1;
+
+import "sentinelguard/common/v1/common.proto";
+
+option java_multiple_files = true;
+option java_package = "com.sentinelguard.contracts.rules.v1";
+
+service RuleEngineService {
+  rpc EvaluateRules(EvaluateRulesRequest) returns (EvaluateRulesResponse);
+}
+
+enum RuleAction {
+  RULE_ACTION_UNSPECIFIED = 0;
+  RULE_ACTION_CHALLENGE = 1;
+  RULE_ACTION_BLOCK = 2;
+}
+
+message EvaluateRulesRequest {
+  sentinelguard.common.v1.Transaction transaction = 1;
+  repeated sentinelguard.common.v1.VelocityCounter counters = 2;
+}
+
+message RuleMatch {
+  string rule_id = 1;
+  RuleAction action = 2;
+  string reason_code = 3;
+}
+
+message EvaluateRulesResponse {
+  repeated RuleMatch matches = 1;
+  string ruleset_version = 2;
+}

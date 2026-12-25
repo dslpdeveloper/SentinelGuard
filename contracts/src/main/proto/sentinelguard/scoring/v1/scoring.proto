@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+package sentinelguard.scoring.v1;
+
+import "sentinelguard/common/v1/common.proto";
+
+option java_multiple_files = true;
+option java_package = "com.sentinelguard.contracts.scoring.v1";
+
+service ScoringService {
+  rpc Score(ScoreRequest) returns (ScoreResponse);
+}
+
+message ScoreRequest {
+  sentinelguard.common.v1.Transaction transaction = 1;
+  repeated sentinelguard.common.v1.VelocityCounter counters = 2;
+}
+
+message ScoreResponse {
+  double risk_score = 1;
+  string model_version = 2;
+}

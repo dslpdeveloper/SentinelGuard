@@ -1,0 +1,46 @@
+syntax = "proto3";
+
+package sentinelguard.common.v1;
+
+import "google/protobuf/timestamp.proto";
+
+option java_multiple_files = true;
+option java_package = "com.sentinelguard.contracts.common.v1";
+
+message Money {
+    string currency = 1; // ISO 4217
+    int64 minor_units = 2;
+}
+
+message Transaction {
+    string transaction_id = 1;
+    string user_id = 2;
+    string card_token = 3;
+    string ip_address = 4;
+    string device_id = 5;
+    string merchant_id = 6;
+    string country_code = 7; // ISO 3166-1 alpha-2
+    Money amount = 8;
+    google.protobuf.Timestamp occurred_at = 9;
+}
+
+enum Dimension {
+    DIMENSION_UNSPECIFIED = 0;
+    DIMENSION_CARD = 1;
+    DIMENSION_IP = 2;
+    DIMENSION_USER = 3;
+}
+
+enum Window {
+    WINDOW_UNSPECIFIED = 0;
+    WINDOW_MINUTE = 1;
+    WINDOW_HOUR = 2;
+    WINDOW_DAY = 3;
+}
+
+message VelocityCounter {
+    Dimension dimension = 1;
+    Window window = 2;
+    int64 count = 3;
+}
+
